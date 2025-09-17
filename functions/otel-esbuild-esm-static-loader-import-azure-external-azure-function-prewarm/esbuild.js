@@ -8,7 +8,7 @@ const packageJsonPath = `${packageDir}/package.json`;
 const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, "utf8"));
 
 const outPackageDir = `${packageDir}/dist`;
-const outDir = `${outPackageDir}/dist/src`;
+const outDir = `${outPackageDir}/src`;
 
 function createExternalPackages() {
   const externalPackagesBeforeResolution = [

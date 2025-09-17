@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/src/apps/*.mjs",
   "scripts": {
-    "build": "rm -rf dist && node esbuild.js",
+    "build": "node esbuild.js",
     "watch": "tsc -w",
     "start": "func start",
     "test": "echo \"No tests yet...\""

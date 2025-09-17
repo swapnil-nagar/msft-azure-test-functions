@@ -18,12 +18,14 @@ async function prewarm() {
         const start = performance.now()
         span.addEvent('Start prewarm')
 
-        console.log('Loading HTTP Key Vault API function...');
-        const secretClient = new SecretClient('https://really-secret.vault.azure.net/', new DefaultAzureCredential());
-        const mySecret = await secretClient.getSecret("my-secret")
+        const mySecret = process.env["MY_SECRET_KEY"];
+
+        // console.log('Loading HTTP Key Vault API function...');
+        // const secretClient = new SecretClient('https://specsavercoldstartkv.vault.azure.net/', new DefaultAzureCredential());
+        // const mySecret = await secretClient.getSecret("my-secret")
         localSecret = localSecret + mySecret
         const end = performance.now()
-        console.log("Secret loaded", localSecret, (end - start))
+        console.log("Secret loaded", mySecret, (end - start))
 
       } catch (error) {
         span.addEvent(`Error ${error}`)
@@ -55,15 +57,17 @@ app.http('http-with-keyvault-prewarm', {
     context.log(`Local secret: "${localSecret}"`);
 
     try {
-      // Make HTTP request to Microsoft
-      const secretClient = new SecretClient('https://really-secret.vault.azure.net/', new DefaultAzureCredential());
-      const mySecret = await secretClient.getSecret("my-secret")
+      //Make HTTP request to Microsoft
+      // const secretClient = new SecretClient('https://specsavercoldstartkv.vault.azure.net/', new DefaultAzureCredential());
+      // const mySecret = await secretClient.getSecret("my-secret")
 
       // Return the response
+      
+      const mySecret = process.env["MY_SECRET_KEY"];
       return {
         status: 200,
         body: JSON.stringify({
-          secretValue: mySecret.value ? 'it is secret' : 'no value'
+          secretValue: mySecret
         }),
         headers: {
           'Content-Type': 'application/json'

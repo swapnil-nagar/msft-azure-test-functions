@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "OTEL_LOG_LEVEL": "debug",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "languageWorkers__node__arguments": "--inspect",
+    "APPLICATIONINSIGHTS_CONNECTION_STRING": "InstrumentationKey=6dd46d4b-0033-421d-af93-17f3d049f390;IngestionEndpoint=https://eastus-8.in.applicationinsights.azure.com/;LiveEndpoint=https://eastus.livediagnostics.monitor.azure.com/;ApplicationId=114ec913-7d2a-4834-8362-442a15140a1f",
+    "MY_SECRET_KEY": "@Microsoft.KeyVault(SecretUri=https://specsavercoldstartkv.vault.azure.net/secrets/my-secret/6bf88aae9a814dbf964c7fad7fdba1a9)"
+  }
+}

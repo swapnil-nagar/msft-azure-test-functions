@@ -61,7 +61,7 @@ registerInstrumentations({
   ],
 });
 
-//const azAppFunction = await import('@azure/functions')
-//azureInstrumentationInstance.registerAzFunc(azAppFunction);
+const azAppFunction = await import('@azure/functions')
+azureInstrumentationInstance.registerAzFunc(azAppFunction);
 
 console.log(">>> Index OTEL loaded")

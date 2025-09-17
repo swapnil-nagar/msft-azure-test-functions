@@ -15,15 +15,15 @@ app.http('http-external-api', {
 
     try {
       // Make HTTP request to Microsoft
-      const response = await axios.get('https://www.microsoft.com/en-us/');
+      const response = await axios.get('https://example.com/');
+
+      context.log(`Response status from Microsoft: ${response.status}`);
+      console.log(`Response status from Microsoft: ${response.status}`);
 
       // Return the response
       return {
         status: 200,
-        body: response.data,
-        headers: {
-          'Content-Type': 'text/html'
-        }
+        body: "Hello World",
       };
     } catch (error) {
       context.log('Error occurred:', error);

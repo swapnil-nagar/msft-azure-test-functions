@@ -16,14 +16,12 @@ app.http('http-external-api', {
     try {
       // Make HTTP request to Microsoft
       const response = await axios.get('https://www.microsoft.com/en-us/');
-
-      // Return the response
+      context.log("External Call Succeeded", response.status);
+      console.log("External Call Succeeded", response.status);
+      // Return the response as a proper HttpResponseInit
       return {
         status: 200,
-        body: response.data,
-        headers: {
-          'Content-Type': 'text/html'
-        }
+        body: 'Hello World'
       };
     } catch (error) {
       context.log('Error occurred:', error);
