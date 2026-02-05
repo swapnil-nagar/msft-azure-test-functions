@@ -35,7 +35,7 @@ async function prewarm(): Promise<void> {
 
           console.log("Loading HTTP Key Vault API function...");
           const secretClient = new SecretClient(
-            "https://really-secret.vault.azure.net/",
+            "https://specsavercoldstartweukv.vault.azure.net/",
             new DefaultAzureCredential()
           );
           const mySecret = await secretClient.getSecret("my-secret");
@@ -90,7 +90,7 @@ app.http("http-with-keyvault-prewarm", {
     try {
       // Make HTTP request to Microsoft
       const secretClient = new SecretClient(
-        "https://really-secret.vault.azure.net/",
+        "https://specsavercoldstartweukv.vault.azure.net/",
         new DefaultAzureCredential()
       );
       const mySecret = await secretClient.getSecret("my-secret");

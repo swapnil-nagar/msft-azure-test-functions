@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/index.ts"],
+  "sourcesContent": ["import { app } from '@azure/functions';\r\n\r\napp.setup({\r\n    enableHttpStream: true,\r\n});\r\n"],
+  "mappings": "AAAA,IAAAA,EAAoB,4BAEpB,MAAI,MAAM,CACN,iBAAkB,EACtB,CAAC",
+  "names": ["import_functions"]
+}

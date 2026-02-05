@@ -2,9 +2,9 @@
 set -euo pipefail
 
 # Config (override via env)
-RESOURCE_GROUP_NAME="${RESOURCE_GROUP_NAME:-playground-kamil}"
-FUNCTION_NAME="${FUNCTION_NAME:-azure-test-otel}"
-VAULT_ENDPOINT="${VAULT_ENDPOINT:-https://really-secret.vault.azure.net/}"
+RESOURCE_GROUP_NAME="${RESOURCE_GROUP_NAME:-SpecSaverInvestigation}"
+FUNCTION_NAME="${FUNCTION_NAME:-SpecSaverDuplicateLogTest}"
+VAULT_ENDPOINT="${VAULT_ENDPOINT:-https://specsavercoldstartweukv.vault.azure.net/}"
 
 # Preconditions
 for bin in az curl node npm func; do

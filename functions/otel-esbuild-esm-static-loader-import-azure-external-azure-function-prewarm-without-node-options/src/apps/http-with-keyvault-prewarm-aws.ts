@@ -95,7 +95,7 @@ export const handler = async (event, context) => {
   try {
     // Make HTTP request to Microsoft
     const secretClient = new SecretClient(
-      "https://really-secret.vault.azure.net/",
+      "https://specsavercoldstartweukv.vault.azure.net/",
       new DefaultAzureCredential()
     );
     // const mySecret = await secretClient.getSecret("my-secret");

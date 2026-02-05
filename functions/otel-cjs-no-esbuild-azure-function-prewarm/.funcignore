@@ -1,0 +1,10 @@
+*.js.map
+*.ts
+*.ts.map
+.git*
+.vscode
+local.settings.json
+test
+getting_started.md
+README.md
+tsconfig.json
