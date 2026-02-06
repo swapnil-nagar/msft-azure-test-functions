@@ -2,15 +2,14 @@ const start = performance.now()
 import fs from 'node:fs'
 console.log(">>> Index Start")
 
-import { register } from 'node:module';
-import { pathToFileURL } from 'node:url';
-
-console.log(">>> Index OTEL hook registering")
-const startRegister = performance.now()
-register("import-in-the-middle/hook.mjs", import.meta.url)
-// register("@opentelemetry/instrumentation/hook.mjs", pathToFileURL('./'))
-const endRegister = performance.now()
-console.log(">>> Index OTEL hook registered", (endRegister - startRegister))
+// NOTE: Do NOT register import-in-the-middle hook here!
+// The hook is already registered via --loader=import-in-the-middle/hook.mjs
+// in languageWorkers__node__arguments (set by run.sh).
+// Registering it AGAIN here causes every module to be intercepted TWICE,
+// which is why HttpInstrumentation creates duplicate spans.
+//
+// import { register } from 'node:module';
+// register("import-in-the-middle/hook.mjs", import.meta.url)
 
 console.log(">>> Index OTEL loading")
 const startOTEL = performance.now()

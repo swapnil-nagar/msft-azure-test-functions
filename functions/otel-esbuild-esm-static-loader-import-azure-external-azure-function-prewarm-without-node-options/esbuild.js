@@ -71,9 +71,20 @@ const externalPackages = createExternalPackages()
 const bannerJs = [
   // 'const __dirname = import.meta.dirname;',
   'const __filename=(await import("node:url")).fileURLToPath(import.meta.url);',
+  // createRequire is needed for bundled CJS deps (jsonwebtoken, jws, safe-buffer, etc.)
+  // that require() Node.js built-ins like "buffer", "crypto", etc.
   'import { createRequire as topLevelCreateRequire } from "module";',
   'const require = topLevelCreateRequire(import.meta.url);',
 ].join('')
+
+// Alias require-in-the-middle to a no-op shim.
+// @opentelemetry/instrumentation unconditionally registers BOTH CJS hooks
+// (require-in-the-middle) and ESM hooks (import-in-the-middle). In an ESM
+// bundle with createRequire, both fire → duplicate HTTP spans.
+// This shim neuters the CJS hook so only import-in-the-middle is active.
+const shimAlias = {
+  'require-in-the-middle': `${packageDir}/src/shims/require-in-the-middle.ts`,
+}
 
 await Promise.all([
   esbuild.build({
@@ -89,6 +100,7 @@ await Promise.all([
     banner: {
       js: bannerJs,
     },
+    alias: shimAlias,
     external: ['@azure/functions-core', ...externalPackages],
     outfile: `${outDir}/opentelemetry.mjs`,
   }),
@@ -105,6 +117,7 @@ await Promise.all([
     banner: {
       js: bannerJs,
     },
+    alias: shimAlias,
     external: ['@azure/functions-core', ...externalPackages],
     outfile: `${outDir}/apps/http-with-keyvault-prewarm.mjs`,
   }),
@@ -118,6 +131,7 @@ await Promise.all([
     platform: 'node',
     target: 'node22',
     format: 'esm',
+    alias: shimAlias,
     banner: {
       js: bannerJs,
     },
@@ -149,6 +163,31 @@ externalPackages.forEach(pkg => {
   const dest = `${outPackageDir}/node_modules/${pkg}`
   console.log(`Copying package ${pkg} to deployment folder...`)
   fs.cpSync(src, dest, { recursive: true })
+})
+
+// Also copy require-in-the-middle (and its deps) to dist/node_modules.
+// It's not in externalPackages (esbuild alias replaces it with our shim at
+// bundle time), but our shim loads the real package at runtime via createRequire.
+const ritmRuntimeDeps = [
+  'require-in-the-middle',
+  'resolve',
+  'is-core-module',
+  'hasown',
+  'function-bind',
+  'path-parse',
+  'supports-preserve-symlinks-flag',
+  'debug',
+  'ms',
+  'module-details-from-path',
+  'shimmer',
+]
+ritmRuntimeDeps.forEach(pkg => {
+  const src = `node_modules/${pkg}`
+  const dest = `${outPackageDir}/node_modules/${pkg}`
+  if (fs.existsSync(src) && !fs.existsSync(dest)) {
+    console.log(`Copying runtime dep ${pkg} to deployment folder...`)
+    fs.cpSync(src, dest, { recursive: true })
+  }
 })
 
 console.log('Code packaging completed')
