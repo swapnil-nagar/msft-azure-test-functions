@@ -123,7 +123,7 @@ app.http("http-with-keyvault-prewarm", {
       return {
         status: 200,
         body: JSON.stringify({
-          secretValue: mySecret.value ? "it is secret v3" : "no value v3",
+          secretValue: mySecret.value ? "it is secret v4" : "no value v4",
         }),
         headers: {
           "Content-Type": "application/json",

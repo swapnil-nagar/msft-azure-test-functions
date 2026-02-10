@@ -11,7 +11,7 @@ import {
 } from '@azure/monitor-opentelemetry-exporter'
 import { DnsInstrumentation } from '@opentelemetry/instrumentation-dns'
 import { FsInstrumentation } from '@opentelemetry/instrumentation-fs'
-import { HttpInstrumentation } from '@opentelemetry/instrumentation-http'
+import { EsmSafeHttpInstrumentation } from './instrumentation/esm-safe-http-instrumentation.js'
 import { NetInstrumentation } from '@opentelemetry/instrumentation-net'
 import { RuntimeNodeInstrumentation } from '@opentelemetry/instrumentation-runtime-node'
 import { UndiciInstrumentation } from '@opentelemetry/instrumentation-undici'
@@ -156,7 +156,7 @@ registerInstrumentations({
   instrumentations: [
     new DnsInstrumentation(),
     new FsInstrumentation(),
-    new HttpInstrumentation(),
+    new EsmSafeHttpInstrumentation(),
     new NetInstrumentation(),
     new RuntimeNodeInstrumentation(),
     new UndiciInstrumentation(),
