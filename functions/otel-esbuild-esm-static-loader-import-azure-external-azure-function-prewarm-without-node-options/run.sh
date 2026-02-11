@@ -34,7 +34,8 @@ npm ci --prefer-offline
   echo "- static import from package.json"
   echo "- external @azure/functions"
   echo "- prewarm function"
-  echo "- disable languageWorkers__node__arguments"
+  echo "- disable languageWorkers__node__arguments --loader/--import flags"
+  echo "- module.register() from entry point + registerAzFunc() escape hatch"
   echo
   echo "To execute experiment run below script:"
   echo "\`\`\`shell"
@@ -79,7 +80,12 @@ echo "Updating Function App settings (Node preload)"
 #   --name "${FUNCTION_NAME}" \
 #   --resource-group "${RESOURCE_GROUP_NAME}" >/dev/null
 # APP_ARGS="--experimental-loader=@opentelemetry/instrumentation/hook.mjs --import ./dist/src/opentelemetry.mjs --enable-source-maps"
-APP_ARGS="--loader=import-in-the-middle/hook.mjs --import ./dist/src/opentelemetry.mjs --enable-source-maps"
+# OLD (requires --loader + --import):
+# APP_ARGS="--loader=import-in-the-middle/hook.mjs --import ./dist/src/opentelemetry.mjs --enable-source-maps"
+#
+# NEW: Zero loader/import flags. module.register() is called from index.mjs entry point.
+# @azure/functions is manually patched via registerAzFunc() escape hatch.
+APP_ARGS="--enable-source-maps"
 az functionapp config appsettings set --settings "languageWorkers__node__arguments=${APP_ARGS}" \
   --name "${FUNCTION_NAME}" \
   --resource-group "${RESOURCE_GROUP_NAME}" >/dev/null

@@ -140,8 +140,7 @@ if (fs.existsSync(`${packageDir}/host.json`)) {
       name: packageJson.name,
       version: packageJson.version,
       type: "module",
-      // main: "dist/src/index.mjs",
-      main: "dist/src/apps/http-with-keyvault-prewarm.mjs",
+      main: "dist/src/index.mjs",
     }),
     { flag: 'w+' }
   )

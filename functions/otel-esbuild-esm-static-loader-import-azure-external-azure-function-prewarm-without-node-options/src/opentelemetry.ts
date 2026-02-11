@@ -147,7 +147,7 @@ const meterProvider = new MeterProvider({
 metrics.setGlobalMeterProvider(meterProvider)
 
 //@ts-ignore
-const azureInstrumentationInstance = new azureInstrumentation.default.AzureFunctionsInstrumentationESM()
+export const azureInstrumentationInstance = new azureInstrumentation.default.AzureFunctionsInstrumentationESM()
 
 registerInstrumentations({
   tracerProvider,
