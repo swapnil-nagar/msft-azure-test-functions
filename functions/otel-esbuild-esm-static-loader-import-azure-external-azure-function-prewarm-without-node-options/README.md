@@ -12,7 +12,8 @@ Function setup:
 - static import from package.json
 - external @azure/functions
 - prewarm function
-- disable languageWorkers__node__arguments
+- disable languageWorkers__node__arguments --loader/--import flags
+- module.register() from entry point + registerAzFunc() escape hatch
 
 To execute experiment run below script:
 ```shell
